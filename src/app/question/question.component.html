@@ -1,0 +1,14 @@
+<section [class]="displayquestion=='submit' ? isCorrect() ? 'card border-success mb-3' : 'card alert alert-danger mb-3' : 'card border-primary mb-3'">
+    
+    <p [class]="isOption() ? 'card-header ' : 'card-header bg-primary text-white'">{{qdata.name}}</p>
+    @if (displayquestion !=="review") {
+     <div class="card-body">
+
+     
+    @for (o of qdata.options; track $index) {
+        <app-option [type]="qdata.questionType.name" [odata]="o" [displayoption]="displayquestion"> </app-option>
+    }
+    
+    </div>
+}
+</section>

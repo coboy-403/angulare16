@@ -1,0 +1,8 @@
+<div  class="alert alert-primary" role="alert">
+   @if (type=="Multiple Choice") {
+     <input [disabled]="displayoption=='submit'" [(ngModel)]="odata.isSelected" type="checkbox" name="{{odata.questionId}}"  value="{{odata.id}}"> {{odata.name}} <br>
+
+   }@else {
+     <input [disabled]="displayoption=='submit'" [(ngModel)]="odata.isSelected" type="radio" name="{{odata.questionId}}"  value="{{odata.id}}"> {{odata.name}} <br>
+   }
+</div>

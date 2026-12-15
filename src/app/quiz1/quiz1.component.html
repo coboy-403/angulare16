@@ -1,0 +1,27 @@
+<div>
+
+    <h1>{{data.name}}</h1>
+    <h5>{{data.description}}</h5>
+    @for (q of data.questions; track $index) {
+        @if ($index==page) {
+        <section>
+            <p>{{$index+1}}.{{q.name}}</p>
+            @for (o of q.options; track $index) {
+                <input type="radio" name="{{q.id}}" (change)="save(o)" value="{{$index}}"> {{o.name}} <br>
+            }
+        </section>
+       <nav aria-label="...">
+  <ul class="pagination">
+    <li [hidden]="page==0" class="page-item"><a href="#" class="page-link" (click)="goto(page-1)">Previous</a></li>
+    <li class="page-item"><a class="page-link" href="#">1</a></li>
+    <li class="page-item active">
+      <a class="page-link" href="#" aria-current="page">2</a>
+    </li>
+    <li class="page-item"><a class="page-link" href="#">3</a></li>
+    <li [hidden]="page>=data.questions.length-1" class="page-item"><a class="page-link" href="#" (click)="goto(page+1)">Next</a></li>
+  </ul>
+</nav>
+    }
+    }
+
+</div>

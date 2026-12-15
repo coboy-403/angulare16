@@ -1,0 +1,49 @@
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <app-config [configdata]="quizdata.config"></app-config>
+        </div>
+</div>
+<div class="row">
+    <div class="col-md-3">
+        <button disabled='quizdisplay' (click)="display='quiz'" type="button" class="btn btn-outline-primary">Quiz</button>
+        @if (quizdata.config.allowReview) {
+            <button (click)="display='review'" type="button" class="btn btn-outline-secondary">Review</button>
+        }
+        <button (click)="display='submit'" type="button" class="btn btn-outline-success">Submit</button>
+    </div>
+    </div>
+    <div>
+        <h1>{{quizdata.name}}</h1>
+        <p>{{quizdata.description}}</p>
+    </div>
+   
+        @if (display=="quiz") {
+    @for (q of quizdata.questions; track $index) {
+       @if($index==page) {
+        <app-question [displayquestion]="display" [qdata]="q"></app-question>
+       }
+
+    }
+    <div style="margin-top: 20px;">
+    <app-pagination [conf]="quizdata.config" (notifyParent)="recuper($event)"></app-pagination>
+    </div>
+}
+    @if (display=="review") {
+        <div>
+             @for (q of quizdata.questions; track $index) {
+       
+        <app-question [displayquestion]="display"  [qdata]="q"></app-question>
+       }
+        </div>
+    }
+
+     @if (display=="submit") {
+        <div>
+             @for (q of quizdata.questions; track $index) {
+       
+                <app-question [displayquestion]="display" [qdata]="q"></app-question>
+       }
+        </div>
+    }
+</div>

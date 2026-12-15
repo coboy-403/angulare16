@@ -1,0 +1,14 @@
+<nav aria-label="..." class="d-flex justify-content-center">
+  <ul class="pagination">
+    @if (conf.allowBack) {
+      <li class="page-item"><a (click)="send(qst-1)" href="#" class="page-link">Previous</a></li>
+    }
+
+    <li class="page-item"><a class="page-link" (click)="send(1)" href="#">1</a></li>
+    <li class="page-item active">
+      <a class="page-link" href="#" aria-current="page" (click)="send(2)">2</a>
+    </li>
+    <li class="page-item"><a class="page-link" (click)="send(3)" href="#">3</a></li>
+    <li class="page-item"><a (click)="send(qst+1)" class="page-link" href="#">Next</a></li>
+  </ul>
+</nav>
